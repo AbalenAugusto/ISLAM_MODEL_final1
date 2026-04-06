@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Islam Makhachev — Muito Murro Aqui</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:#0c0707;color:#e8e0e0;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit;color:inherit}
+
+:root{
+  --red:#C0392B;--red-dark:#7a1008;--red-light:#E74C3C;
+  --gold:#D4AF37;--gold-light:#F0C040;--gold-dim:rgba(212,175,55,.15);
+  --card:rgba(255,255,255,.025);--card2:rgba(255,255,255,.04);
+  --border:rgba(255,255,255,.07);--border-gold:rgba(212,175,55,.2);--border-red:rgba(192,57,43,.2);
+  --txt:#e0d8d8;--txt2:#9a8a8a;--txt3:#4a3a3a;
+  --green:#4ade80;--green-dim:rgba(74,222,128,.12);
+  --nav-h:64px;
+}
+
+/* ══ SCROLLBAR ══ */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#0c0707}
+::-webkit-scrollbar-thumb{background:var(--red-dark);border-radius:0}
+
+/* ══ NAV ══ */
+.navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;
+  background:rgba(12,7,7,.97);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border-red);
+  display:flex;align-items:center;justify-content:center}
+.nav-inner{width:100%;max-width:1320px;padding:0 32px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.nav-back{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--txt3);
+  display:flex;align-items:center;gap:8px;transition:color .2s}
+.nav-back:hover{color:var(--txt2)}
+.nav-back::before{content:'←';font-size:14px}
+
+/* ══ HERO ══ */
+.hero{margin-top:var(--nav-h);position:relative;height:520px;background:#080404;overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:center}
+
+.hero-bg{position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 72% 20%,rgba(212,175,55,.05) 0%,transparent 60%),
+             radial-gradient(ellipse 40% 60% at 5% 85%,rgba(192,57,43,.07) 0%,transparent 50%),
+             #080404}
+
+/* Bandeira SVG fundo */
+.hero-flag{position:absolute;top:0;right:0;width:56%;height:100%;opacity:.08;pointer-events:none;z-index:0}
+.hero-flag svg{width:100%;height:100%;display:block;object-fit:cover}
+.hero-flag::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,#080404 0%,rgba(8,4,4,.6) 30%,transparent 60%),
+             linear-gradient(to top,#080404 0%,transparent 25%)}
+
+/* Foto atleta */
+.hero-photo{position:absolute;right:0;top:0;bottom:0;width:52%;z-index:1;overflow:hidden;
+  background:transparent}
+.hero-photo-flag{position:absolute;inset:0;opacity:.15;pointer-events:none;z-index:0}
+.hero-photo-flag svg{width:100%;height:100%;display:block}
+.hero-photo-flag::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,#080404 0%,rgba(8,4,4,.3) 20%,transparent 50%),
+             linear-gradient(to top,#080404 0%,transparent 15%),
+             linear-gradient(to bottom,#080404 0%,transparent 12%)}
+.hero-photo-img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  height:500px;width:auto;max-width:none;object-fit:contain;object-position:bottom center;
+  z-index:2;display:block}
+.hero-photo-fade{position:absolute;inset:0;z-index:3;
+  background:linear-gradient(to right,#080404 0%,rgba(8,4,4,.5) 18%,transparent 42%),
+             linear-gradient(to top,#080404 0%,transparent 10%),
+             linear-gradient(to bottom,#080404 0%,transparent 8%)}
+
+/* Conteúdo hero */
+.hero-content{position:relative;z-index:3;width:100%;max-width:1320px;padding:0 40px 52px}
+.hero-badges{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.hbadge{display:inline-flex;align-items:center;gap:6px;
+  font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;
+  letter-spacing:.18em;text-transform:uppercase;padding:4px 12px}
+.hbadge-gold{background:rgba(0,0,0,.6);border:1px solid var(--gold);color:var(--gold)}
+.hbadge-gold .dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hbadge-dim{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--txt2)}
+
+.hero-name{font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(58px,7.5vw,88px);font-weight:900;
+  text-transform:uppercase;line-height:.86;letter-spacing:-.02em;margin-bottom:10px}
+.hero-name .first{color:#fff;display:block}
+.hero-name .last{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.18);display:block;margin-top:6px}
+
+.hero-quote{font-family:'Barlow Condensed',sans-serif;font-size:12px;
+  color:rgba(212,175,55,.65);font-style:italic;letter-spacing:.14em;
+  margin-bottom:22px;text-transform:uppercase}
+
+.hero-record{display:flex;gap:36px;flex-wrap:wrap}
+.hr-item{}
+.hr-n{font-family:'Barlow Condensed',sans-serif;font-size:46px;font-weight:900;line-height:1}
+.hr-l{font-family:'Barlow Condensed',sans-serif;font-size:9px;color:var(--txt3);
+  text-transform:uppercase;letter-spacing:.16em;margin-top:2px}
+.hr-g{color:var(--green)}.hr-r{color:var(--red-light)}.hr-w{color:#fff}
+
+/* ══ TABS ══ */
+.tabs-wrap{position:sticky;top:var(--nav-h);z-index:100;
+  background:rgba(12,7,7,.97);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border-red)}
+.tabs{display:flex;max-width:1320px;margin:0 auto;padding:0 32px}
+.tab-btn{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;
+  color:var(--txt3);text-transform:uppercase;letter-spacing:.2em;
+  padding:18px 26px;border:none;background:none;cursor:pointer;
+  white-space:nowrap;position:relative;transition:color .25s}
+.tab-btn::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;
+  background:var(--gold);transform:scaleX(0);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.tab-btn:hover{color:var(--txt2)}
+.tab-btn.active{color:var(--gold-light)}
+.tab-btn.active::after{transform:scaleX(1)}
+
+.panel{display:none;animation:fadeUp .28s ease-out}
+.panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.panel-inner{max-width:1320px;margin:0 auto;padding:52px 40px 100px}
+
+/* ══ UTILS ══ */
+.card{background:var(--card);border:1px solid var(--border);padding:28px;transition:border-color .3s}
+.card:hover{border-color:rgba(212,175,55,.18)}
+.eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--gold);
+  text-transform:uppercase;letter-spacing:.3em;margin-bottom:8px;font-weight:700}
+.sec-h2{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;
+  text-transform:uppercase;border-left:3px solid var(--red);padding-left:16px;
+  line-height:1.05;color:#fff;margin-bottom:28px}
+.tag{display:inline-flex;align-items:center;gap:5px;
+  font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;padding:3px 9px;border-radius:0}
+.tag-green{background:var(--green-dim);border:1px solid rgba(74,222,128,.25);color:var(--green)}
+.tag-gold{background:var(--gold-dim);border:1px solid var(--border-gold);color:var(--gold)}
+.tag-red{background:rgba(192,57,43,.12);border:1px solid var(--border-red);color:var(--red-light)}
+.tag-gray{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--txt2)}
+
+/* Flag inline */
+.flag-svg{display:inline-block;width:20px;height:13px;vertical-align:middle;
+  border:1px solid rgba(255,255,255,.08);flex-shrink:0}
+
+/* Divider */
+.sec-div{display:flex;align-items:center;gap:12px;margin:36px 0 24px}
+.sec-div span{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;color:var(--txt3);white-space:nowrap}
+.sec-div::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ══ PERFIL ══ */
+.visao-grid{display:grid;grid-template-columns:1fr 340px;gap:0;align-items:stretch;
+  border:1px solid var(--border);max-width:960px;margin:0 auto}
+.perfil-dados{padding:36px 40px;background:var(--card)}
+
+/* Linha título: DADOS + inline info */
+.dado-titulo-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+  padding-bottom:18px;margin-bottom:2px;border-bottom:1px solid var(--border)}
+.dado-titulo-word{font-family:'Barlow Condensed',sans-serif;font-size:46px;font-weight:900;
+  color:rgba(255,255,255,.13);text-transform:uppercase;letter-spacing:.06em;line-height:1}
+.dado-inline{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.dado-inline-item{font-family:'Barlow Condensed',sans-serif;font-size:14px;
+  color:var(--txt2);display:flex;align-items:center;gap:7px}
+.dado-inline-item strong{color:#fff;font-weight:700}
+
+/* Linhas de dado */
+.dado-row{display:flex;align-items:baseline;gap:6px;padding:13px 0;
+  border-bottom:1px solid var(--border);flex-wrap:wrap}
+.dado-lbl{font-family:'Barlow Condensed',sans-serif;font-size:13px;
+  color:var(--txt2);flex-shrink:0}
+.dado-val{font-family:'Barlow Condensed',sans-serif;font-size:15px;
+  font-weight:700;color:#fff}
+.dado-sep{color:var(--txt3);font-size:13px;margin:0 8px;flex-shrink:0}
+
+/* Estilos clicáveis */
+.estilo-links{display:inline-flex;gap:3px;align-items:center}
+.estilo-link{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;
+  color:var(--gold);transition:color .2s;cursor:pointer}
+.estilo-link:hover{color:var(--gold-light);text-decoration:underline}
+.estilo-sep{color:var(--txt3);margin:0 3px}
+
+/* Hover tooltip */
+.hover-wrap{position:relative;display:inline-block}
+.hover-wrap .tooltip{display:none;position:absolute;bottom:calc(100% + 6px);left:0;
+  background:#1a0a0a;border:1px solid var(--border-gold);padding:6px 12px;
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--txt);
+  white-space:nowrap;z-index:10;letter-spacing:.08em}
+.hover-wrap:hover .tooltip{display:block}
+.hover-asterisk{color:var(--gold);font-size:11px;vertical-align:super;cursor:help;margin-left:2px}
+
+/* Quote */
+.quote-block{margin-top:24px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);padding:20px 24px 26px;max-width:500px}
+.quote-block p{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;
+  color:#fff;line-height:1.4}
+
+/* Foto perfil direita */
+.foto-perfil-wrap{position:relative;overflow:hidden;background:#060202;
+  border-left:1px solid var(--border)}
+.foto-perfil-flag{position:absolute;inset:0;z-index:0;pointer-events:none}
+.foto-perfil-flag svg{width:100%;height:100%;display:block;opacity:.25}
+.foto-perfil-flag::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(6,2,2,.9) 0%,rgba(6,2,2,.2) 55%,transparent 80%)}
+.foto-perfil-img{position:absolute;bottom:0;left:0;right:0;
+  width:100%;height:100%;object-fit:cover;object-position:top center;z-index:1;display:block}
+.foto-perfil-tag{position:absolute;bottom:14px;right:14px;z-index:3;
+  background:rgba(0,0,0,.92);border:1px solid var(--border-gold);
+  padding:5px 12px;font-family:'Barlow Condensed',sans-serif;font-size:9px;
+  font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  color:var(--txt2);display:flex;align-items:center;gap:7px}
+
+/* ══ HISTÓRIA ══ */
+.bio-section-header{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;
+  text-transform:uppercase;text-align:center;letter-spacing:.24em;color:#fff;
+  margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.bio-lede-inner{display:grid;grid-template-columns:1fr 280px;gap:28px;align-items:center}
+.bio-lede-photo{height:320px;overflow:hidden;border:1px solid var(--border);flex-shrink:0}
+.bio-lede-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+@media(max-width:700px){.bio-lede-inner{grid-template-columns:1fr}.bio-lede-photo{display:none}}
+.bio-lede{margin-bottom:44px;padding:28px;background:var(--card2);
+  border:1px solid var(--border);border-left:3px solid var(--gold)}
+.bio-lede h2{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;
+  text-transform:uppercase;color:#fff;margin-bottom:12px;letter-spacing:.04em}
+.bio-lede p{font-size:14px;line-height:1.82;color:var(--txt2)}
+.bio-lede p+p{margin-top:12px}
+.bio-lede strong{color:#fff}
+
+/* Bio timeline */
+.bio-line{border-left:2px solid rgba(212,175,55,.15);padding-left:24px;
+  position:relative;margin-bottom:48px}
+.bio-line::before{content:'';position:absolute;left:-5px;top:5px;
+  width:8px;height:8px;background:var(--gold);border-radius:50%}
+.bio-line.loss::before{background:var(--red-light)}
+.bio-head{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.bio-year{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  background:rgba(212,175,55,.07);padding:3px 10px;border:1px solid var(--border-gold)}
+.bio-year.loss{color:var(--red-light);background:rgba(192,57,43,.07);border-color:var(--border-red)}
+.bio-title{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;
+  text-transform:uppercase;letter-spacing:.06em;color:#fff}
+.bio-cols{display:grid;grid-template-columns:1fr 210px;gap:28px;align-items:start}
+.bio-p{font-size:14px;line-height:1.88;color:var(--txt2)}
+.bio-p+.bio-p{margin-top:15px}
+.bio-p strong{color:#fff}
+.bio-photo{background:#0a0404;border:1px solid var(--border);
+  height:240px;overflow:hidden;position:relative}
+.bio-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.bio-photo span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Barlow Condensed',sans-serif;font-size:9px;
+  letter-spacing:2px;text-transform:uppercase;color:var(--txt3);text-align:center;padding:12px}
+
+/* Kurban card especial */
+.kurban-card{background:linear-gradient(135deg,rgba(192,57,43,.06),rgba(212,175,55,.03));
+  border:1px solid var(--border-gold);padding:24px;
+  display:grid;grid-template-columns:160px 1fr;gap:24px;align-items:start}
+.kn1{font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--txt2);
+  text-transform:uppercase;letter-spacing:.12em;margin-bottom:4px}
+.kn2{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;
+  text-transform:uppercase;color:var(--gold-light);line-height:1;margin-bottom:4px}
+.kn3{font-family:'Barlow Condensed',sans-serif;font-size:10px;
+  color:var(--red-light);text-transform:uppercase;letter-spacing:.12em}
+
+/* Pessoas que moldaram */
+.pessoas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pessoa-card{background:var(--card);border:1px solid var(--border);
+  padding:0;overflow:hidden;transition:border-color .25s;cursor:pointer}
+.pessoa-card:hover{border-color:var(--border-gold)}
+.pessoa-photo{height:120px;background:#080404;display:flex;align-items:center;
+  justify-content:center;overflow:hidden;position:relative}
+.pessoa-photo-ph{font-size:36px;opacity:.12}
+.pessoa-body{padding:14px 14px 12px}
+.pessoa-nome{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;
+  text-transform:uppercase;color:#fff;margin-bottom:2px;line-height:1.1}
+.pessoa-role{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;
+  color:var(--red-light);text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px}
+.pessoa-desc{font-size:11px;color:var(--txt2);margin-bottom:10px;line-height:1.45}
+.pessoa-info-btn{background:transparent;border:1px solid var(--border);color:var(--txt3);
+  font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;
+  padding:4px 12px;text-transform:uppercase;letter-spacing:.12em;
+  transition:all .2s;width:100%}
+.pessoa-info-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ══ LEGADO ══ */
+.leg-top{display:grid;grid-template-columns:1fr 380px;gap:20px;margin-bottom:28px;align-items:stretch}
+.leg-text-card{background:var(--card);border:1px solid var(--border);padding:28px}
+.leg-photo{background:#080404;border:1px solid var(--border);overflow:hidden;
+  display:flex;align-items:center;justify-content:center}
+.leg-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.leg-photo span{font-family:'Barlow Condensed',sans-serif;font-size:10px;
+  letter-spacing:2px;text-transform:uppercase;color:var(--txt3);text-align:center;padding:20px}
+
+.nums-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:20px}
+.num-box{background:var(--card2);border:1px solid var(--border);padding:20px;text-align:center}
+.num-val{font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:900;
+  color:var(--gold);line-height:1;display:block}
+.num-lbl{font-family:'Barlow Condensed',sans-serif;font-size:9px;color:var(--txt3);
+  text-transform:uppercase;letter-spacing:.18em;margin-top:4px;display:block}
+
+.leg-bottom{display:grid;grid-template-columns:1fr 1fr 380px;gap:20px}
+.conquistas-list{list-style:none;padding:0}
+.conquistas-list li{display:flex;align-items:flex-start;gap:8px;
+  padding:8px 0;border-bottom:1px solid var(--border);
+  font-size:12px;color:var(--txt2);line-height:1.45}
+.conquistas-list li::before{content:'';width:5px;height:5px;border-radius:50%;
+  background:var(--gold);flex-shrink:0;margin-top:5px}
+.sabia-list{list-style:none;padding:0}
+.sabia-list li{padding:8px 0;border-bottom:1px solid var(--border);
+  font-size:12px;color:var(--txt2);line-height:1.45;
+  display:flex;align-items:flex-start;gap:8px}
+.sabia-list li::before{content:'';width:5px;height:5px;border-radius:50%;
+  background:var(--red-light);flex-shrink:0;margin-top:5px}
+
+.conquista-box{background:var(--card2);border:1px solid var(--border);padding:20px;margin-bottom:12px}
+.conquista-label{font-family:'Barlow Condensed',sans-serif;font-size:9px;color:var(--txt3);
+  text-transform:uppercase;letter-spacing:.2em;margin-bottom:6px}
+.conquista-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;
+  text-transform:uppercase;border-left:3px solid var(--red);padding-left:10px;
+  color:#fff;margin-bottom:10px}
+.conquista-p{font-size:12px;color:var(--txt2);line-height:1.65}
+.conquista-p strong{color:#fff}
+.fight-chip{display:inline-flex;align-items:center;gap:5px;
+  background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2);
+  padding:3px 8px;margin:2px;
+  font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;
+  color:var(--green);text-transform:uppercase;letter-spacing:.1em}
+
+/* ══ STATUS ══ */
+.status-layout{display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:center}
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:16px}
+.stat-box{background:var(--card2);border:1px solid var(--border);padding:28px 20px;text-align:center}
+.stat-val{font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:900;
+  color:var(--gold);line-height:1;display:block}
+.stat-lbl{font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--txt2);
+  text-transform:uppercase;letter-spacing:.18em;margin-top:6px;display:block}
+.stat-note{font-family:'Barlow Condensed',sans-serif;font-size:9px;color:var(--txt3);
+  text-transform:uppercase;letter-spacing:.1em;margin-top:4px;display:block}
+.stat-active{color:var(--green) !important;font-size:28px !important}
+
+.luta-card{background:var(--card);border:1px solid var(--border);padding:18px;margin-bottom:10px}
+.luta-card-label{font-family:'Barlow Condensed',sans-serif;font-size:9px;color:var(--gold);
+  text-transform:uppercase;letter-spacing:.24em;margin-bottom:6px}
+.luta-nome{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;
+  text-transform:uppercase;color:#fff;letter-spacing:.04em;margin-bottom:4px}
+.luta-meta{font-size:11px;color:var(--txt2);margin-bottom:10px}
+
+.pos-card{background:var(--card);border:1px solid var(--border);padding:18px}
+.pos-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;
+  text-transform:uppercase;border-left:3px solid var(--red);padding-left:10px;
+  color:#fff;margin-bottom:10px}
+.pos-p{font-size:12px;color:var(--txt2);line-height:1.65}
+.pos-p strong{color:#fff}
+.pos-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+
+.status-poster{background:#080404;border:1px solid var(--border);
+  overflow:hidden}
+.status-poster img{width:100%;height:auto;display:block}
+.status-poster span{font-family:'Barlow Condensed',sans-serif;font-size:10px;
+  letter-spacing:2px;text-transform:uppercase;color:var(--txt3);text-align:center;padding:20px}
+
+/* ══ CARTEL ══ */
+.cartel-top{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:28px}
+.cartel-box{background:var(--card2);border:1px solid var(--border);padding:24px}
+.cartel-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:24px}
+.cn-item{background:rgba(0,0,0,.4);border:1px solid var(--border);padding:20px 16px;text-align:center}
+.cn-val{font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:900;line-height:1;display:block}
+.cn-lbl{font-family:'Barlow Condensed',sans-serif;font-size:9px;text-transform:uppercase;
+  letter-spacing:.18em;color:var(--txt3);display:block;margin-top:4px}
+.cn-w{color:var(--green)}.cn-l{color:var(--red-light)}.cn-s{color:var(--gold)}
+
+.bars-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;
+  color:var(--txt2);letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bar-lbl{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--txt2);
+  width:72px;flex-shrink:0;letter-spacing:.06em}
+.bar-track{flex:1;height:5px;background:rgba(255,255,255,.06);border-radius:0;overflow:hidden}
+.bar-fill{height:100%;border-radius:0;transition:width .6s ease}
+.bar-blue{background:linear-gradient(90deg,#1a6aff,#3a8aff)}
+.bar-gray{background:linear-gradient(90deg,#555,#777)}
+.bar-red{background:linear-gradient(90deg,var(--red-dark),var(--red-light))}
+.bar-num{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;
+  color:#fff;width:40px;text-align:right;flex-shrink:0}
+
+.stat-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:20px}
+.stat-mini{background:rgba(0,0,0,.25);padding:12px 10px;text-align:center}
+.sm-val{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;
+  color:var(--gold);display:block;line-height:1}
+.sm-lbl{font-family:'Barlow Condensed',sans-serif;font-size:8px;color:var(--txt3);
+  text-transform:uppercase;letter-spacing:.14em;margin-top:3px;display:block}
+.plbl{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;
+  color:var(--txt2);text-transform:uppercase;letter-spacing:.18em}
+
+.lutas-titulo{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;
+  color:var(--txt3);text-transform:uppercase;letter-spacing:.24em;margin-bottom:16px}
+
+/* Grid de lutas */
+.hist-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.luta-card-item{background:var(--card);border:1px solid var(--border);
+  overflow:hidden;transition:border-color .25s,transform .2s;cursor:pointer;position:relative}
+.luta-card-item:hover{border-color:rgba(212,175,55,.3);transform:translateY(-2px)}
+
+/* Badge resultado */
+.res-badge{position:absolute;top:8px;left:8px;z-index:3;
+  font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:900;
+  letter-spacing:.14em;padding:3px 7px;text-transform:uppercase}
+.res-w{background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.3);color:var(--green)}
+.res-l{background:rgba(192,57,43,.15);border:1px solid rgba(192,57,43,.3);color:var(--red-light)}
+
+/* Card foto com rosto + bandeira bg */
+.card-photo{position:relative;height:170px;overflow:hidden;background:#080404}
+.card-photo-flag{position:absolute;inset:0;opacity:.25;pointer-events:none;z-index:0}
+.card-photo-flag svg{width:100%;height:100%;object-fit:cover}
+.card-photo-flag::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,4,4,.5) 0%,transparent 50%)}
+.card-photo-img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  height:160px;width:auto;max-width:95%;object-fit:contain;object-position:bottom;
+  z-index:2;display:block}
+
+/* Card info parte de baixo */
+.card-info{padding:8px 8px 6px}
+.card-pais{display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.card-pais svg{width:16px;height:11px;border:1px solid rgba(255,255,255,.07)}
+.card-adv{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;
+  text-transform:uppercase;color:#fff;line-height:1.1;margin-bottom:5px;letter-spacing:.04em}
+.card-met{display:inline-flex;align-items:center;
+  font-family:'Barlow Condensed',sans-serif;font-size:8px;font-weight:700;
+  letter-spacing:.14em;padding:2px 6px;text-transform:uppercase;margin-bottom:6px}
+.met-sub{background:rgba(26,106,255,.15);border:1px solid rgba(26,106,255,.3);color:#6aaeff}
+.met-dec{background:rgba(100,100,100,.15);border:1px solid rgba(100,100,100,.3);color:#aaa}
+.met-ko{background:rgba(192,57,43,.15);border:1px solid rgba(192,57,43,.3);color:var(--red-light)}
+.card-info-btn{width:100%;background:transparent;border:1px solid var(--border);
+  color:var(--txt3);font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;
+  padding:5px 0;text-transform:uppercase;letter-spacing:.14em;
+  transition:all .2s;margin-top:2px}
+.card-info-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ══ MODAL LUTA ══ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);
+  z-index:2000;align-items:center;justify-content:center;
+  backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+@keyframes popIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+
+.fight-modal{background:#0a0303;border:1px solid rgba(192,57,43,.25);
+  width:min(1060px,98vw);max-height:92vh;
+  display:flex;flex-direction:column;overflow:hidden;
+  animation:popIn .22s ease-out}
+
+.fm-header{padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:space-between;
+  background:#080202;flex-shrink:0}
+.fm-label{font-family:'Barlow Condensed',sans-serif;font-size:9px;
+  color:var(--gold);text-transform:uppercase;letter-spacing:.28em;margin-bottom:2px}
+.fm-titulo{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;
+  text-transform:uppercase;color:#fff;letter-spacing:.04em}
+.fm-close{padding:8px 14px;background:transparent;border:1px solid rgba(255,255,255,.08);
+  color:var(--txt3);font-size:18px;line-height:1;cursor:pointer;transition:color .2s}
+.fm-close:hover{color:#fff}
+
+.fm-body{overflow-y:auto;flex:1}
+
+/* Layout 3 colunas do modal */
+.fm-cols{display:grid;grid-template-columns:220px 1fr 220px;background:#060101;min-height:380px}
+
+.fm-fighter{position:relative;overflow:hidden;background:#060101}
+.fm-fighter-flag{position:absolute;inset:0;opacity:.1;z-index:0}
+.fm-fighter-flag svg{width:100%;height:100%;object-fit:cover}
+.fm-fighter-img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  height:88%;width:auto;max-width:95%;object-fit:contain;object-position:bottom;
+  z-index:2;display:block}
+.fm-fighter-label{position:absolute;bottom:12px;left:0;right:0;
+  text-align:center;z-index:3}
+.fm-fighter-name{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;
+  text-transform:uppercase;color:#fff;display:block;letter-spacing:.06em}
+.fm-fighter-country{font-family:'Barlow Condensed',sans-serif;font-size:9px;
+  color:var(--txt2);text-transform:uppercase;letter-spacing:.14em;display:block;margin-top:2px}
+.fm-result-badge{position:absolute;top:10px;left:10px;z-index:4;
+  font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:900;
+  letter-spacing:.14em;padding:4px 10px;text-transform:uppercase}
+
+/* Centro do modal */
+.fm-center{padding:16px 20px;border-left:1px solid rgba(255,255,255,.05);
+  border-right:1px solid rgba(255,255,255,.05)}
+.fm-stats-header{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;
+  margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border);
+  text-align:center}
+.fm-result-info{}
+.fm-ri-val{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;color:#fff;display:block;line-height:1}
+.fm-ri-lbl{font-family:'Barlow Condensed',sans-serif;font-size:8px;color:var(--txt3);
+  text-transform:uppercase;letter-spacing:.16em;display:block;margin-top:2px}
+.fm-ri-method{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;
+  color:var(--gold);display:block;letter-spacing:.06em}
+
+.fm-event-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.fm-ev-item{text-align:center}
+.fm-ev-lbl{font-family:'Barlow Condensed',sans-serif;font-size:8px;color:var(--txt3);
+  text-transform:uppercase;letter-spacing:.18em;display:block;margin-bottom:3px}
+.fm-ev-val{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;
+  color:#fff;display:block;letter-spacing:.06em}
+
+/* Linha de stat comparação */
+.fm-stat-row{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;
+  align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.fm-stat-val{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:#fff}
+.fm-stat-val.right{text-align:right}
+.fm-stat-label{font-family:'Barlow Condensed',sans-serif;font-size:8px;color:var(--gold);
+  text-transform:uppercase;letter-spacing:.14em;text-align:center;padding:0 8px;
+  white-space:nowrap}
+
+.fm-resumo{margin-top:12px;padding:10px 12px;
+  background:rgba(255,255,255,.03);border:1px solid var(--border)}
+.fm-resumo p{font-size:11px;color:var(--txt2);line-height:1.65}
+.fm-fonte{font-size:9px;color:var(--txt3);margin-top:6px;font-style:italic}
+
+/* ══ MODAL PESSOA ══ */
+.pessoa-modal{background:#0a0303;border:1px solid var(--border-gold);
+  width:min(640px,96vw);max-height:88vh;
+  display:flex;flex-direction:column;overflow:hidden;
+  animation:popIn .22s ease-out}
+.pm-header{padding:12px 18px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;background:#080202}
+.pm-body{overflow-y:auto;flex:1;padding:0}
+.pm-photo{height:200px;background:#080404;overflow:hidden;display:flex;
+  align-items:center;justify-content:center}
+.pm-photo img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pm-photo span{font-size:10px;font-family:'Barlow Condensed',sans-serif;
+  text-transform:uppercase;letter-spacing:2px;color:var(--txt3)}
+.pm-content{padding:20px}
+.pm-nome{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;
+  text-transform:uppercase;color:#fff;margin-bottom:2px}
+.pm-role{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;
+  color:var(--red-light);text-transform:uppercase;letter-spacing:.14em;margin-bottom:12px}
+.pm-p{font-size:13px;color:var(--txt2);line-height:1.7}
+.pm-p+.pm-p{margin-top:10px}
+.pm-p strong{color:#fff}
+
+@media(max-width:900px){
+  .visao-grid,.leg-top,.leg-bottom,.status-layout{grid-template-columns:1fr}
+  .hist-grid{grid-template-columns:repeat(3,1fr)}
+  .pessoas-grid{grid-template-columns:repeat(2,1fr)}
+  .fm-cols{grid-template-columns:1fr;min-height:auto}
+  .fm-fighter{height:260px}
+}
+@media(max-width:600px){
+  .hist-grid{grid-template-columns:repeat(2,1fr)}
+  .perfil-grid{grid-template-columns:1fr 1fr}
+  .nums-grid,.status-grid{grid-template-columns:1fr 1fr}
+  .stat-mini-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <span class="nav-logo">Muito Murro Aqui</span>
+    <a href="../index.html" class="nav-back">Todos os Atletas</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Bandeira Rússia SVG fundo -->
+  <div class="hero-flag">
+    <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="900" height="200" fill="#fff"/>
+      <rect y="200" width="900" height="200" fill="#0039a6"/>
+      <rect y="400" width="900" height="200" fill="#d52b1e"/>
+    </svg>
+  </div>
+
+  <!-- Foto hero -->
+  <div class="hero-photo">
+    <div class="hero-photo-flag">
+      <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="900" height="200" fill="#fff"/>
+        <rect y="200" width="900" height="200" fill="#0039a6"/>
+        <rect y="400" width="900" height="200" fill="#d52b1e"/>
+      </svg>
+    </div>
+    <img class="hero-photo-img" src="MAKHACHEV_ISLAM_FACE.png" onerror="this.style.display='none'" alt="Islam Makhachev"/>
+    <div class="hero-photo-fade"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badges">
+      <span class="hbadge hbadge-dim">Peso Meio-Médio</span>
+      <span class="hbadge hbadge-gold"><span class="dot"></span>Bicampeão UFC</span>
+      <span class="hbadge hbadge-dim">#1 P4P</span>
+    </div>
+    <div class="hero-name">
+      <span class="first">Islam</span>
+      <span class="last">Makhachev</span>
+    </div>
+    <p class="hero-quote">1# Pound4Pound &nbsp;·&nbsp; Dagestão, Rússia</p>
+    <div class="hero-record">
+      <div class="hr-item"><div class="hr-n hr-g">28</div><div class="hr-l">Vitórias</div></div>
+      <div class="hr-item"><div class="hr-n hr-r">1</div><div class="hr-l">Derrota</div></div>
+      <div class="hr-item"><div class="hr-n hr-w">16</div><div class="hr-l">Sequência</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('perfil',this)">Perfil</button>
+    <button class="tab-btn" onclick="switchTab('historia',this)">História</button>
+    <button class="tab-btn" onclick="switchTab('legado',this)">Legado</button>
+    <button class="tab-btn" onclick="switchTab('status',this)">Status</button>
+    <button class="tab-btn" onclick="switchTab('cartel',this)">Cartel</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ABA: PERFIL
+══════════════════════════════════════════ -->
+<div class="panel active" id="panel-perfil">
+  <div class="panel-inner">
+    <div class="visao-grid">
+
+      <!-- ESQUERDA: dados -->
+      <div class="perfil-dados">
+
+        <!-- DADOS + Idade + Nacionalidade na mesma linha -->
+        <div class="dado-titulo-row">
+          <span class="dado-titulo-word">DADOS</span>
+          <div class="dado-inline">
+            <span class="dado-inline-item">Idade: <strong>34</strong></span>
+            <span class="dado-inline-item">
+              Nacionalidade:
+              <svg style="width:26px;height:17px;border:1px solid rgba(255,255,255,.1);flex-shrink:0;vertical-align:middle" viewBox="0 0 900 600"><rect width="900" height="200" fill="#fff"/><rect y="200" width="900" height="200" fill="#0039a6"/><rect y="400" width="900" height="200" fill="#d52b1e"/></svg>
+              <strong>Rússia</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Nome Completo -->
+        <div class="dado-row">
+          <span class="dado-lbl">Nome Completo:</span>
+          <span class="dado-val">Islam Ramazanovich Makhachev</span>
+        </div>
+
+        <!-- Origem + Nascimento -->
+        <div class="dado-row">
+          <span class="dado-lbl">Origem:</span>
+          <span class="dado-val">Daguestão, Rússia</span>
+          <span class="dado-sep">·</span>
+          <span class="dado-lbl">Nascimento:</span>
+          <span class="dado-val">27/10/1991</span>
+        </div>
+
+        <!-- Altura + Envergadura + Peso -->
+        <div class="dado-row">
+          <span class="dado-lbl">Altura:</span>
+          <span class="dado-val">178 cm</span>
+          <span class="dado-sep">·</span>
+          <span class="dado-lbl">Envergadura:</span>
+          <span class="dado-val">178 cm</span>
+          <span class="dado-sep">·</span>
+          <span class="dado-lbl">Peso:</span>
+          <span class="dado-val">77 kg</span>
+        </div>
+
+        <!-- Divisão Atual -->
+        <div class="dado-row">
+          <span class="dado-lbl">Divisão Atual:</span>
+          <span class="dado-val" style="color:var(--gold);margin-left:4px">Peso-Meio-Médio</span>
+        </div>
+
+        <!-- Principais Estilos -->
+        <div class="dado-row">
+          <span class="dado-lbl">Principais Estilos:</span>
+          <span style="margin-left:6px" class="estilo-links">
+            <a class="estilo-link" href="https://en.wikipedia.org/wiki/Sambo_(martial_art)" target="_blank">Sambo</a>
+            <span class="estilo-sep">/</span>
+            <a class="estilo-link" href="https://en.wikipedia.org/wiki/Wrestling" target="_blank">Wrestling</a>
+            <span class="estilo-sep">/</span>
+            <a class="estilo-link" href="https://en.wikipedia.org/wiki/Brazilian_jiu-jitsu" target="_blank">BJJ</a>
+          </span>
+        </div>
+
+        <!-- Equipe -->
+        <div class="dado-row">
+          <span class="dado-lbl">Equipe:</span>
+          <span class="dado-val hover-wrap" style="margin-left:6px">
+            AKA – American Kickboxing Academy
+            <span class="hover-asterisk">*</span>
+            <div class="tooltip">Baseada em San Jose, CA. Head Coach: Javier Mendez.</div>
+          </span>
+        </div>
+
+        <!-- Profissional Desde + Estreia UFC -->
+        <div class="dado-row" style="border-bottom:none">
+          <span class="dado-lbl">Profissional Desde:</span>
+          <span class="dado-val hover-wrap" style="margin-left:6px">
+            2010<span class="hover-asterisk">*</span>
+            <div class="tooltip">Nov 2010 — Vitória vs. Denis Kudryashov (SUB)</div>
+          </span>
+          <span class="dado-sep">·</span>
+          <span class="dado-lbl">Estreia no UFC:</span>
+          <span class="dado-val hover-wrap" style="margin-left:6px">
+            2015<span class="hover-asterisk">*</span>
+            <div class="tooltip">UFC Fight Night 68 — Vitória vs. Leo Kuntz (SUB, R2)</div>
+          </span>
+        </div>
+
+        <!-- Quote -->
+        <div class="quote-block">
+          <p>"Send him 2-3 years Dagestan and forget"</p>
+        </div>
+
+      </div>
+
+      <!-- DIREITA: foto com bandeira -->
+      <div class="foto-perfil-wrap">
+        <div class="foto-perfil-flag">
+          <svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="900" height="200" fill="#fff"/>
+            <rect y="200" width="900" height="200" fill="#0039a6"/>
+            <rect y="400" width="900" height="200" fill="#d52b1e"/>
+          </svg>
+        </div>
+        <img class="foto-perfil-img" src="MAKHACHEV_ISLAM_TORSO.avif"
+          onerror="this.style.display='none'" alt="Islam Makhachev"/>
+        <div class="foto-perfil-tag">
+          <svg style="width:18px;height:12px;border:1px solid rgba(255,255,255,.08);flex-shrink:0" viewBox="0 0 900 600"><rect width="900" height="200" fill="#fff"/><rect y="200" width="900" height="200" fill="#0039a6"/><rect y="400" width="900" height="200" fill="#d52b1e"/></svg>
+          Rússia
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ABA: HISTÓRIA
+══════════════════════════════════════════ -->
+<div class="panel" id="panel-historia">
+  <div class="panel-inner">
+
+    <div class="bio-section-header">Biografia</div>
+
+    <!-- Sinopse -->
+    <div class="bio-lede">
+      <div class="bio-lede-inner">
+        <div>
+          <div class="eyebrow">Biografia</div>
+          <h2>Islam Makhachev</h2>
+          <p>Islam Makhachev não é apenas um campeão — é o <strong>produto de uma cultura guerreira milenar</strong>. Nascido em Burshi, uma pequena vila nas montanhas do Daguestão, Islam cresceu onde as artes marciais não são um esporte, mas uma forma de vida. Desde criança treinou ao lado de <strong>Khabib Nurmagomedov</strong>, sendo moldado por um dos maiores treinadores da história, <strong>Abdulmanap Nurmagomedov</strong>.</p>
+          <p>Com 28 vitórias e apenas 1 derrota, Islam conquistou títulos em duas divisões, igualou o <strong>recorde lendário de Anderson Silva</strong> com 16 vitórias consecutivas, e alcançou o topo do ranking pound-for-pound mundial. Por trás dos cinturões dourados está uma história de sacrifício familiar, mentoria lendária e uma determinação inabalável.</p>
+          <p>Do garoto que treinava para se defender nas montanhas do Daguestão, ao homem que domina o octógono com maestria técnica — esta é a jornada de Islam Makhachev.</p>
+        </div>
+        <div class="bio-lede-photo">
+          <img src="bio.png" alt="Islam Makhachev Bicampeão" onerror="this.style.display='none'"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tópico 1 -->
+    <div class="bio-line">
+      <div class="bio-head">
+        <span class="bio-year">2001 · 10 anos de idade</span>
+        <span class="bio-title">O Início — Nas Montanhas do Daguestão</span>
+      </div>
+      <div class="bio-cols">
+        <div>
+          <p class="bio-p">Islam começou a treinar aos <strong>10 anos de idade</strong>, como ele mesmo relatou em entrevistas oficiais do UFC. <em>"Comecei apenas para autodefesa e para ser forte."</em> O que começou como uma busca por proteção pessoal rapidamente se transformou em algo muito maior — uma vocação que definiria toda a sua existência.</p>
+          <p class="bio-p">Na cultura dagestana, o treino de artes marciais não é apenas um esporte — é um rito de passagem, uma forma de construir caráter e disciplina desde cedo. Islam foi introduzido ao wrestling e ao sambo ainda criança, modalidades que formariam a base técnica inquebrável que o levaria ao topo do mundo anos depois.</p>
+          <p class="bio-p">Burshi, a pequena vila nas montanhas do Daguestão onde Islam nasceu, não tem grandes recursos nem academia de MMA. Tem montanhas, tem lutas, tem tradição. Foi nesse ambiente bruto e formador que o campeão começou a ser forjado — longe dos holofotes, perto da essência.</p>
+        </div>
+        <div class="bio-photo"><img src="MAKHACHEV_ISLAM_FACE.png" alt="Islam jovem" onerror="this.style.display='none'"/></div>
+      </div>
+    </div>
+
+    <!-- Tópico 2 -->
+    <div class="bio-line">
+      <div class="bio-head">
+        <span class="bio-year">2010</span>
+        <span class="bio-title">Tornou-se Profissional</span>
+      </div>
+      <div class="bio-cols">
+        <div>
+          <p class="bio-p">Em 2010, Islam deu o salto para o MMA profissional. Nessa época, <strong>trabalhava como segurança</strong> para sustentar a si mesmo enquanto perseguia o sonho de se tornar um lutador de elite. Os recursos eram escassos, e cada treino, cada luta, era um investimento enorme com sacrifício pessoal e familiar envolvido.</p>
+          <p class="bio-p">Foi durante esses anos iniciais que a família Makhachev tomou uma decisão que mudaria tudo: o irmão de Islam, <strong>Kurban</strong>, desistiu do seu próprio sonho de lutar para que a família pudesse concentrar seus recursos limitados inteiramente na carreira de Islam. Um sacrifício silencioso que carrega até hoje.</p>
+          <p class="bio-p">Cada luta desses primeiros anos era travada com consciência do peso coletivo que carregava. Islam não lutava apenas por si — lutava pelo investimento de uma família inteira que abriu mão de seus próprios sonhos para apostar no dele.</p>
+        </div>
+        <div class="bio-photo"><img src="MAKHACHEV_ISLAM_FACE.png" alt="Islam início carreira" onerror="this.style.display='none'"/></div>
+      </div>
+    </div>
+
+    <!-- Tópico especial: Kurban -->
+    <div class="bio-line" style="margin-left:0;padding-left:0;border-left:none">
+      <div class="kurban-card">
+        <div>
+          <div class="kn1">Figura Essencial</div>
+          <div class="kn2">Kurban<br>Makhachev</div>
+          <div class="kn3">Irmão &amp; Sacrifício</div>
+        </div>
+        <div>
+          <p class="bio-p">Kurban também sonhava com as artes marciais, mas <strong>desistiu do seu próprio sonho para que a família pudesse financiar a trajetória de Islam</strong>. Esse sacrifício pessoal de Kurban é uma das histórias mais emotivas por trás do campeão — um lembrete constante de por que Islam luta não apenas por si mesmo, mas por toda a família que acreditou nele.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tópico 3 -->
+    <div class="bio-line">
+      <div class="bio-head">
+        <span class="bio-year">Infância</span>
+        <span class="bio-title">Khabib e Abdulmanap Nurmagomedov</span>
+      </div>
+      <div class="bio-cols">
+        <div>
+          <p class="bio-p">Islam cresceu e treinou ao lado de <strong>Khabib Nurmagomedov</strong>, seu vizinho desde criança. Os dois eram inseparáveis desde jovens, crescendo juntos não apenas como amigos mas como parceiros de treino desde cedo. A competição saudável entre eles forjou ambos como atletas de nível mundial — dois produtos do mesmo sistema, ambos destinados à grandeza.</p>
+          <p class="bio-p">Foi treinado por <strong>Abdulmanap Nurmagomedov</strong>, pai de Khabib, considerado um dos maiores técnicos de MMA da história. Sob sua orientação rigorosa, Islam desenvolveu uma base técnica extraordinária em wrestling e sambo, que até hoje é sua maior arma dentro do octógono.</p>
+          <p class="bio-p">Abdulmanap via em Islam não apenas um talento bruto, mas uma mente de lutador — alguém capaz de absorver conceitos complexos e transformá-los em execução limpa dentro do cage. Essa visão moldou Islam em algo muito além de um atleta físico: um estrategista completo.</p>
+        </div>
+        <div class="bio-photo"><img src="MAKHACHEV_ISLAM_FACE.png" alt="Islam e Khabib" onerror="this.style.display='none'"/></div>
+      </div>
+    </div>
+
+    <!-- Tópico 4 -->
+    <div class="bio-line">
+      <div class="bio-head">
+        <span class="bio-year">2016</span>
+        <span class="bio-title">Campeão Mundial de Combat Sambo</span>
+      </div>
+      <div class="bio-cols">
+        <div>
+          <p class="bio-p">Antes mesmo de conquistar o UFC, Islam já havia provado seu valor no cenário mundial do Combat Sambo. Em 2016, tornou-se <strong>Campeão Mundial de Combat Sambo</strong>, além de ter sido 4 vezes campeão russo e campeão europeu da modalidade — uma coleção de títulos que demonstrava domínio absoluto naquela arte.</p>
+          <p class="bio-p">O Combat Sambo é uma das modalidades mais completas e exigentes do mundo, combinando wrestling, judo e elementos de MMA em situações de combate real. Dominar esse esporte no nível mundial é o equivalente a um pós-doutorado em artes marciais — e Islam o fez antes mesmo de ter lutado as principais lutas do UFC.</p>
+          <p class="bio-p">Esses títulos não foram apenas troféus — foram a validação de anos de treino rigoroso e a prova irrefutável de que Islam tinha o que era necessário para competir no mais alto nível das artes marciais mistas do planeta.</p>
+        </div>
+        <div class="bio-photo"><img src="MAKHACHEV_ISLAM_FACE.png" alt="Islam Combat Sambo" onerror="this.style.display='none'"/></div>
+      </div>
+    </div>
+
+    <!-- Tópico 5 -->
+    <div class="bio-line">
+      <div class="bio-head">
+        <span class="bio-year">Mai 2015</span>
+        <span class="bio-title">Estreia no UFC</span>
+      </div>
+      <div class="bio-cols">
+        <div>
+          <p class="bio-p">Islam fez sua estreia no UFC no <strong>UFC Fight Night 68</strong>, em maio de 2015, vencendo Leo Kuntz por finalização (mata-leão) aos 2m08s do segundo round. Foi uma entrada triunfante no maior palco das artes marciais mistas — uma declaração de intenções clara e imediata.</p>
+          <p class="bio-p">A vitória foi executada com a frieza e a precisão técnica que se tornaria a marca registrada de Islam ao longo dos anos. Sem show, sem necessidade de aprovação — apenas eficiência clínica dentro do octógono. O estilo que assustaria os melhores do mundo estava ali, em embrião, desde a primeira luta.</p>
+          <p class="bio-p">Poucos perceberam naquele momento que estavam assistindo à estreia de um futuro campeão de duas divisões. O Daguestão tinha acabado de enviar mais um dos seus para mudar a história do esporte.</p>
+        </div>
+        <div class="bio-photo"><img src="MAKHACHEV_ISLAM_FACE.png" alt="Islam estreia UFC" onerror="this.style.display='none'"/></div>
+      </div>
+    </div>
+
+    <!-- Tópico 6: única derrota -->
+    <div class="bio-line loss">
+      <div class="bio-head">
+        <span class="bio-year loss">Out 2016</span>
+        <span class="bio-title">A Única Derrota</span>
+      </div>
+      <div class="bio-cols">
+        <div>
+          <p class="bio-p">Em sua segunda luta no UFC (UFC 192, outubro de 2016), Islam sofreu sua <strong>única derrota da carreira</strong> — um KO no primeiro round contra Adriano Martins. Foi um momento devastador para um lutador que havia chegado com tanta expectativa. Um baque duro, rápido e doloroso.</p>
+          <p class="bio-p">Em vez de desistir ou afundar na dúvida, Islam voltou ao Daguestão, voltou aos treinos, reformulou sua estratégia e desde então <strong>nunca mais perdeu uma luta</strong>. Essa capacidade de se recuperar de uma derrota e construir uma sequência histórica de 16 vitórias consecutivas é o que define Islam não apenas como um lutador talentoso, mas como um <strong>guerreiro mental</strong>.</p>
+          <p class="bio-p">A derrota para Martins foi o ponto de inflexão. A partir dali, Islam parou de ser apenas um atleta promissor e se tornou um lutador com propósito — cada sessão de treino, cada luta, cada escolha dentro do octógono passou a ser guiada por uma missão clara: nunca mais voltar para casa sem a vitória.</p>
+        </div>
+        <div class="bio-photo"><img src="MAKHACHEV_ISLAM_FACE.png" alt="Islam vs Martins" onerror="this.style.display='none'"/></div>
+      </div>
+    </div>
+
+    <!-- Tópico 7 -->
+    <div class="bio-line">
+      <div class="bio-head">
+        <span class="bio-year">Out 2022</span>
+        <span class="bio-title">Primeiro Título UFC</span>
+      </div>
+      <div class="bio-cols">
+        <div>
+          <p class="bio-p">No <strong>UFC 280</strong>, em Abu Dhabi, Islam enfrentou Charles Oliveira pela vaga de peso-leve vaga — o maior finalizador da história do UFC, um adversário que havia submetido praticamente todos que ousaram levar a luta para o chão. Islam foi diferente. Com maestria absoluta em grappling, aplicou um triângulo de mão no segundo round e finalizou o maior finalizador com a própria arma.</p>
+          <p class="bio-p">Tornando-se o novo <strong>Campeão Peso-Leve do UFC</strong>, Islam cumpria um sonho que levou anos de sacrifício para alcançar — e provou ao mundo que sua superioridade técnica era de outra dimensão. Não era force — era arte. Não era power — era ciência aplicada ao combate.</p>
+          <p class="bio-p">A conquista foi a validação máxima do sistema do Daguestão. Abdulmanap não pôde ver — havia falecido em 2020 — mas seu legado estava ali, vivo, com o cinturão dourado nos ombros de seu pupilo.</p>
+        </div>
+        <div class="bio-photo"><img src="MAKHACHEV_ISLAM_TORSO.avif" alt="Islam vs Oliveira UFC 280" onerror="this.style.display='none'"/></div>
+      </div>
+    </div>
+
+    <!-- Tópico 8 -->
+    <div class="bio-line">
+      <div class="bio-head">
+        <span class="bio-year">2023 – 2024</span>
+        <span class="bio-title">Defesas de Título</span>
+      </div>
+      <div class="bio-cols">
+        <div>
+          <p class="bio-p">Entre 2023 e 2024, Islam defendeu o cinturão peso-leve <strong>4 vezes</strong> — um recorde absoluto da categoria. Venceu Alexander Volkanovski duas vezes consecutivas (decisão e KO relâmpago), Dustin Poirier por submissão no quinto round em uma das lutas do ano, e Renato Moicano com finalização dominante. Cada defesa solidificou ainda mais seu legado.</p>
+          <p class="bio-p">A sequência de defesas mostrou a versatilidade total de Islam: ele vence por decisão quando precisa de paciência, por KO quando o momento pede explosividade, e por submissão quando leva o adversário para onde é mais perigoso. Não há plano de jogo que funcione contra um lutador que domina tudo com igual maestria.</p>
+          <p class="bio-p">A segunda vitória sobre Volkanovski — um nocaute no primeiro round — foi especialmente marcante. Demonstrou que Islam havia evoluído seu striking a um nível capaz de parar qualquer adversário de pé, eliminando definitivamente qualquer ponto fraco do seu jogo.</p>
+        </div>
+        <div class="bio-photo"><img src="MAKHACHEV_ISLAM_TORSO.avif" alt="Islam defesa de título" onerror="this.style.display='none'"/></div>
+      </div>
+    </div>
+
+    <!-- Tópico 9 -->
+    <div class="bio-line">
+      <div class="bio-head">
+        <span class="bio-year">Nov 2025</span>
+        <span class="bio-title">Bicampeão — A Conquista Histórica</span>
+      </div>
+      <div class="bio-cols">
+        <div>
+          <p class="bio-p">No <strong>UFC 322</strong>, em novembro de 2025 no Madison Square Garden, Islam foi histórico ao derrotar Jack Della Maddalena por decisão unânime e conquistar o <strong>cinturão Peso-Meio-Médio</strong>. Com a vitória, tornou-se o <strong>11º campeão de duas divisões</strong> na história do UFC — ingressando em um clube seleto de lendas do esporte.</p>
+          <p class="bio-p">Com essa vitória, Islam igualou o lendário recorde de <strong>16 vitórias consecutivas de Anderson Silva</strong>, consolidando-se como um dos melhores lutadores de todos os tempos e alcançando o <strong>#1 do ranking P4P mundial</strong> de forma oficial pelo UFC. Um feito que levou décadas para ser repetido.</p>
+          <p class="bio-p">O domínio da luta foi total: 4/4 quedas completadas, 94 golpes significativos contra apenas 18 do adversário, e controle de 19 minutos no solo em cinco rounds. Os três juízes pontuaram 50-45. Não foi uma vitória — foi uma aula magistral de dominância técnica no mais alto nível do esporte.</p>
+        </div>
+        <div class="bio-photo"><img src="bio.png" alt="Islam bicampeão UFC 322" onerror="this.style.display='none'"/></div>
+      </div>
+    </div>
+
+    <!-- Quem Moldou o Campeão -->
+    <div class="sec-div"><span>Pessoas Marcantes</span></div>
+    <div class="sec-h2">Quem Moldou o Campeão</div>
+    <div class="pessoas-grid">
+
+      <div class="pessoa-card" onclick="openPessoa('abdulmanap')">
+        <div class="pessoa-photo"><span class="pessoa-photo-ph">🥋</span></div>
+        <div class="pessoa-body">
+          <div class="pessoa-nome">Abdulmanap Nurmagomedov</div>
+          <div class="pessoa-role">Treinador Principal</div>
+          <div class="pessoa-desc">Pai de Khabib. Formou Islam desde jovem. Um dos maiores técnicos de MMA da história.</div>
+          <button class="pessoa-info-btn">Info</button>
+        </div>
+      </div>
+
+      <div class="pessoa-card" onclick="openPessoa('khabib')">
+        <div class="pessoa-photo"><span class="pessoa-photo-ph">🏆</span></div>
+        <div class="pessoa-body">
+          <div class="pessoa-nome">Khabib Nurmagomedov</div>
+          <div class="pessoa-role">Parceiro de Treino / Mentor</div>
+          <div class="pessoa-desc">Cresceram juntos. Amigo, rival e irmão. Influência central na carreira de Islam.</div>
+          <button class="pessoa-info-btn">Info</button>
+        </div>
+      </div>
+
+      <div class="pessoa-card" onclick="openPessoa('javier')">
+        <div class="pessoa-photo"><span class="pessoa-photo-ph">🎯</span></div>
+        <div class="pessoa-body">
+          <div class="pessoa-nome">Javier Mendez</div>
+          <div class="pessoa-role">Head Coach AKA</div>
+          <div class="pessoa-desc">Técnico principal na American Kickboxing Academy. Refinador do striking de Islam.</div>
+          <button class="pessoa-info-btn">Info</button>
+        </div>
+      </div>
+
+      <div class="pessoa-card" onclick="openPessoa('kurban')">
+        <div class="pessoa-photo"><span class="pessoa-photo-ph">❤️</span></div>
+        <div class="pessoa-body">
+          <div class="pessoa-nome">Kurban Makhachev</div>
+          <div class="pessoa-role">Irmão</div>
+          <div class="pessoa-desc">Sacrificou seu próprio sonho para apoiar a carreira de Islam.</div>
+          <button class="pessoa-info-btn">Info</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ABA: LEGADO
+══════════════════════════════════════════ -->
+<div class="panel" id="panel-legado">
+  <div class="panel-inner">
+
+    <div class="leg-top">
+      <div class="leg-text-card">
+        <div class="eyebrow">Impacto &amp; Herança</div>
+        <div class="sec-h2">Legado</div>
+        <p class="bio-p">Islam Makhachev não é apenas um campeão no octógono — é um símbolo de uma geração. Representante máximo do Daguestão, região que produziu alguns dos maiores lutadores da história, Islam carrega o peso e o orgulho de uma cultura inteira. Sua ascensão inspira jovens dagestanos a acreditarem que é possível chegar ao topo do mundo a partir de uma pequena vila nas montanhas.</p>
+        <p class="bio-p" style="margin-top:12px">Dentro do UFC, seu legado técnico é igualmente monumental: recordista de menor percentual de golpes sofridos, 91% de defesa de quedas (o mais alto da organização), e único atleta a finalizar o maior finalizador da história (Charles Oliveira). Islam redefiniu o que significa dominar um adversário — não com brutalidade, mas com inteligência e precisão cirúrgica.</p>
+        <p class="bio-p" style="margin-top:12px">Fora do octógono, Islam é discreto mas presente: apoia projetos sociais na comunidade dagestana, é um modelo de disciplina e fé para jovens muçulmanos ao redor do mundo, e demonstra que a grandeza não precisa de holofotes — ela fala por si mesma.</p>
+      </div>
+      <div class="leg-photo">
+        <img src="legado.png" alt="Islam Makhachev com equipe" onerror="this.style.display='none'"/>
+      </div>
+    </div>
+
+    <!-- Números de Carreira -->
+    <div class="eyebrow" style="margin-bottom:10px">Números de Carreira</div>
+    <div class="nums-grid" style="margin-bottom:28px">
+      <div class="num-box"><span class="num-val">18</span><span class="num-lbl">Finalizações Totais (MMA + SUB)</span></div>
+      <div class="num-box"><span class="num-val">11</span><span class="num-lbl">Vitórias no 1º Round</span></div>
+      <div class="num-box"><span class="num-val">10</span><span class="num-lbl">Anos no UFC (2015–2025)</span></div>
+    </div>
+
+    <div class="leg-bottom">
+      <!-- Conquistas -->
+      <div class="card">
+        <div class="eyebrow">Conquistas</div>
+        <ul class="conquistas-list" style="margin-top:4px">
+          <li>Bicampeão UFC (Peso Leve + Peso Meio-Médio)</li>
+          <li>4 defesas de título — recorde do Peso Leve</li>
+          <li>16 vitórias consecutivas (= Anderson Silva)</li>
+          <li>11º campeão de duas divisões no UFC</li>
+          <li>3× Performance da Noite</li>
+          <li>3× Fight of the Night</li>
+          <li>Campeão Mundial de Combat Sambo (2016)</li>
+          <li>#1 P4P Mundial — UFC Oficial</li>
+          <li>4× Campeão Russo de Combat Sambo</li>
+          <li>Campeão Europeu de Combat Sambo</li>
+        </ul>
+        <div style="margin-top:16px">
+          <div class="plbl" style="margin-bottom:8px">Técnica Favorita — Grappling</div>
+          <span class="tag tag-gold">Twister</span>
+        </div>
+        <div style="margin-top:12px">
+          <div class="plbl" style="margin-bottom:8px">Técnica Favorita — Striking</div>
+          <span class="tag tag-gold">Jab</span>
+        </div>
+      </div>
+
+      <!-- Você Sabia? -->
+      <div class="card">
+        <div class="eyebrow">Você Sabia?</div>
+        <ul class="sabia-list" style="margin-top:4px">
+          <li>Recordista de menor % de golpes sofridos na história do UFC</li>
+          <li>4× campeão russo de Combat Sambo</li>
+          <li>Único a finalizar o recordista de finalizações (Charles Oliveira)</li>
+          <li>91% de defesa de quedas — índice mais alto do UFC</li>
+          <li>Finalizou com 5 tipos de submissão diferentes no UFC</li>
+          <li>Treinou ao lado de Khabib desde os 10 anos</li>
+          <li>Nunca perdeu uma luta após sua única derrota em 2016</li>
+          <li>Domina adversários tanto em pé quanto no chão com igual eficiência</li>
+        </ul>
+      </div>
+
+      <!-- Como Conquistou o Título -->
+      <div>
+        <div class="conquista-box">
+          <div class="conquista-label">A Conquista Principal</div>
+          <div class="conquista-title">Como Conquistou o Título</div>
+          <p class="conquista-p">No <strong>UFC 280</strong> (outubro de 2022), Islam finalizou <strong>Charles Oliveira</strong> com triângulo de mão no R2 (3:16), tornando-se Campeão Peso-Leve do UFC.</p>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:3px">
+            <span class="fight-chip">✓ Volkanovski — DEC (UFC 284)</span>
+            <span class="fight-chip">✓ Volkanovski — KO (UFC 294)</span>
+            <span class="fight-chip">✓ Poirier — SUB (UFC 302)</span>
+            <span class="fight-chip">✓ Moicano — SUB (UFC 311)</span>
+          </div>
+        </div>
+        <div class="conquista-box">
+          <div class="conquista-label">A Conquista Histórica</div>
+          <div class="conquista-title">O Bicampeonato — Nov 2025</div>
+          <p class="conquista-p">No <strong>UFC 322</strong>, derrotou <strong>Jack Della Maddalena</strong> por decisão unânime. 11º campeão de duas divisões. Igualou o recorde de 16 vitórias consecutivas de Anderson Silva.</p>
+          <div style="margin-top:10px">
+            <span class="fight-chip">✓ Della Maddalena — DEC (UFC 322)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ABA: STATUS
+══════════════════════════════════════════ -->
+<div class="panel" id="panel-status">
+  <div class="panel-inner">
+
+    <div class="status-layout">
+      <div>
+
+        <div class="status-grid" style="margin-bottom:16px">
+          <div class="stat-box">
+            <span class="stat-val">#1</span>
+            <span class="stat-lbl">Ranking P4P</span>
+            <span class="stat-note">Mundial UFC</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" style="color:#fff">Campeão</span>
+            <span class="stat-lbl">Ranking MM</span>
+            <span class="stat-note">Peso Meio-Médio</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">16</span>
+            <span class="stat-lbl">Sequência</span>
+            <span class="stat-note">= Recorde A. Silva</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val stat-active">● ATIVO</span>
+            <span class="stat-lbl">Status</span>
+          </div>
+        </div>
+
+        <!-- Última Luta -->
+        <div class="luta-card">
+          <div class="luta-card-label">Última Luta</div>
+          <div class="luta-nome">VS Della Maddalena</div>
+          <div class="luta-meta">UFC 322 · Peso Meio-Médio · Nov 2025</div>
+          <span class="tag tag-green">✓ Vitória – Decisão Unânime</span>
+        </div>
+
+        <!-- Próxima Luta -->
+        <div class="luta-card">
+          <div class="luta-card-label">Próxima Luta</div>
+          <div class="luta-nome">VS Ilia Topuria</div>
+          <div class="luta-meta">Unificação – Peso-Leve · Jun 2026 (previsto)</div>
+          <span class="tag tag-gray">Em negociação</span>
+        </div>
+
+        <!-- Posicionamento -->
+        <div class="pos-card">
+          <div class="pos-title">Posicionamento Atual</div>
+          <p class="pos-p">Reconhecido como o <strong>lutador número 1 P4P do mundo</strong>. Domina adversários em pé e no chão com igual eficiência. Bicampeão desde novembro de 2025.</p>
+          <div class="pos-tags">
+            <span class="tag tag-green">● Ativo</span>
+            <span class="tag tag-gold">#1 P4P Mundial</span>
+            <span class="tag tag-gold">Campeão MM</span>
+            <span class="tag tag-gold">Bicampeão</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Poster do evento -->
+      <div class="status-poster">
+        <img src="islamVSjackPoster.avif" alt="UFC 322 — Islam vs Della Maddalena"
+          onerror="this.style.display='none'"/>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ABA: CARTEL
+══════════════════════════════════════════ -->
+<div class="panel" id="panel-cartel">
+  <div class="panel-inner">
+
+    <div class="cartel-top">
+      <!-- Cartel oficial -->
+      <div class="cartel-box">
+        <div class="eyebrow">Cartel Oficial</div>
+        <div class="cartel-nums">
+          <div class="cn-item"><span class="cn-val cn-w">28</span><span class="cn-lbl">Vitórias</span></div>
+          <div class="cn-item"><span class="cn-val cn-l">1</span><span class="cn-lbl">Derrota</span></div>
+          <div class="cn-item"><span class="cn-val cn-s">13</span><span class="cn-lbl">Submissões</span></div>
+        </div>
+        <div class="bars-label">Vitórias por Método</div>
+        <div class="bar-row">
+          <span class="bar-lbl">Submissão</span>
+          <div class="bar-track"><div class="bar-fill bar-blue" style="width:54%"></div></div>
+          <span class="bar-num">13</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lbl">Decisão</span>
+          <div class="bar-track"><div class="bar-fill bar-gray" style="width:37%"></div></div>
+          <span class="bar-num">10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lbl">KO/TKO</span>
+          <div class="bar-track"><div class="bar-fill bar-red" style="width:20%"></div></div>
+          <span class="bar-num">5</span>
+        </div>
+      </div>
+
+      <!-- Stats detalhadas -->
+      <div class="cartel-box">
+        <div class="eyebrow">Estatísticas Detalhadas</div>
+        <div class="stat-mini-grid">
+          <div class="stat-mini"><span class="sm-val">58%</span><span class="sm-lbl">Precisão Striking</span></div>
+          <div class="stat-mini"><span class="sm-val">56%</span><span class="sm-lbl">Precisão Quedas</span></div>
+          <div class="stat-mini"><span class="sm-val">2.45</span><span class="sm-lbl">Golpes Sig./min</span></div>
+          <div class="stat-mini"><span class="sm-val">91%</span><span class="sm-lbl">Defesa Quedas</span></div>
+          <div class="stat-mini"><span class="sm-val">62%</span><span class="sm-lbl">Defesa Striking</span></div>
+          <div class="stat-mini"><span class="sm-val">11:01</span><span class="sm-lbl">Tempo Médio</span></div>
+        </div>
+        <div class="bars-label">Distribuição de Vitórias</div>
+        <div class="bar-row">
+          <span class="bar-lbl">Finalização</span>
+          <div class="bar-track"><div class="bar-fill bar-blue" style="width:46%"></div></div>
+          <span class="bar-num" style="width:40px">46%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lbl">Decisão</span>
+          <div class="bar-track"><div class="bar-fill bar-gray" style="width:36%"></div></div>
+          <span class="bar-num" style="width:40px">36%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lbl">KO/TKO</span>
+          <div class="bar-track"><div class="bar-fill bar-red" style="width:18%"></div></div>
+          <span class="bar-num" style="width:40px">18%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lutas-titulo">Registro Completo</div>
+    <div class="hist-grid" id="lutas-grid"></div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MODAL: LUTA
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="fight-modal" onclick="if(event.target===this)closeFight()">
+  <div class="fight-modal">
+
+    <div class="fm-header">
+      <div>
+        <div class="fm-label">Detalhes da Luta</div>
+        <div class="fm-titulo" id="fm-titulo">—</div>
+      </div>
+      <div style="display:flex;align-items:stretch;gap:0">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;
+          letter-spacing:.16em;text-transform:uppercase;padding:8px 16px;
+          background:var(--gold);color:#000;display:flex;align-items:center">Fight Overview</div>
+        <button class="fm-close" onclick="closeFight()">&#x2715;</button>
+      </div>
+    </div>
+
+    <div class="fm-body">
+      <!-- 3 colunas -->
+      <div class="fm-cols">
+
+        <!-- Islam -->
+        <div class="fm-fighter" id="fm-left">
+          <div class="fm-fighter-flag" id="fm-flag-left">
+            <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+              <rect width="900" height="200" fill="#fff"/>
+              <rect y="200" width="900" height="200" fill="#0039a6"/>
+              <rect y="400" width="900" height="200" fill="#d52b1e"/>
+            </svg>
+          </div>
+          <div class="fm-result-badge res-w" id="fm-badge-left">VITÓRIA</div>
+          <img class="fm-fighter-img" id="fm-img-left" src="" alt="Islam Makhachev"
+            onerror="this.src='';this.style.display='none'"/>
+          <div class="fm-fighter-label">
+            <span class="fm-fighter-name">Islam Makhachev</span>
+            <span class="fm-fighter-country">
+              <svg width="16" height="11" viewBox="0 0 900 600" style="vertical-align:middle;margin-right:4px;border:1px solid rgba(255,255,255,.08)"><rect width="900" height="200" fill="#fff"/><rect y="200" width="900" height="200" fill="#0039a6"/><rect y="400" width="900" height="200" fill="#d52b1e"/></svg>
+              Rússia
+            </span>
+          </div>
+        </div>
+
+        <!-- Centro stats -->
+        <div class="fm-center">
+          <div class="fm-stats-header">
+            <div class="fm-result-info">
+              <span class="fm-ri-val" id="fm-round">—</span>
+              <span class="fm-ri-lbl">Round</span>
+            </div>
+            <div class="fm-result-info">
+              <span class="fm-ri-val" id="fm-tempo">—</span>
+              <span class="fm-ri-lbl">Tempo</span>
+              <span class="fm-ri-method" id="fm-metodo">—</span>
+            </div>
+            <div class="fm-result-info">
+              <span class="fm-ri-val" id="fm-data-val">—</span>
+              <span class="fm-ri-lbl">Data</span>
+            </div>
+          </div>
+
+          <div class="fm-event-row">
+            <div class="fm-ev-item">
+              <span class="fm-ev-lbl">Evento</span>
+              <span class="fm-ev-val" id="fm-evento">—</span>
+            </div>
+            <div class="fm-ev-item">
+              <span class="fm-ev-lbl">Divisão</span>
+              <span class="fm-ev-val" id="fm-divisao">Peso Leve</span>
+            </div>
+          </div>
+
+          <div id="fm-stats-rows"></div>
+
+          <div class="fm-resumo">
+            <p id="fm-resumo-txt">—</p>
+            <div class="fm-fonte" id="fm-fonte">—</div>
+          </div>
+        </div>
+
+        <!-- Adversário -->
+        <div class="fm-fighter" id="fm-right">
+          <div class="fm-fighter-flag" id="fm-flag-right"></div>
+          <div class="fm-result-badge" id="fm-badge-right">DERROTA</div>
+          <img class="fm-fighter-img" id="fm-img-right" src="" alt="Adversário"
+            onerror="this.src='';this.style.display='none'"/>
+          <div class="fm-fighter-label">
+            <span class="fm-fighter-name" id="fm-adv-nome">—</span>
+            <span class="fm-fighter-country" id="fm-adv-country">—</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MODAL: PESSOA
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="pessoa-modal" onclick="if(event.target===this)closePessoa()">
+  <div class="pessoa-modal">
+    <div class="pm-header">
+      <div>
+        <div class="fm-label">Pessoas Marcantes</div>
+        <div class="fm-titulo" id="pm-titulo">—</div>
+      </div>
+      <button class="fm-close" onclick="closePessoa()">&#x2715;</button>
+    </div>
+    <div class="pm-body">
+      <div class="pm-photo">
+        <span id="pm-photo-txt">Foto com Islam</span>
+      </div>
+      <div class="pm-content">
+        <div class="pm-nome" id="pm-nome">—</div>
+        <div class="pm-role" id="pm-role">—</div>
+        <p class="pm-p" id="pm-p1">—</p>
+        <p class="pm-p" id="pm-p2" style="margin-top:10px"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══ TABS ══ */
+function switchTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ══ FLAGS SVG ══ */
+const FLAGS={
+  rus:`<svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><rect width="900" height="200" fill="#fff"/><rect y="200" width="900" height="200" fill="#0039a6"/><rect y="400" width="900" height="200" fill="#d52b1e"/></svg>`,
+  aus:`<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><rect width="1200" height="600" fill="#00008B"/><rect x="0" y="0" width="600" height="300" fill="#00008B"/><path d="M0,0 L600,300 M600,0 L0,300" stroke="#fff" stroke-width="60"/><path d="M0,0 L600,300 M600,0 L0,300" stroke="#CC0000" stroke-width="40"/><path d="M300,0 V300 M0,150 H600" stroke="#fff" stroke-width="100"/><path d="M300,0 V300 M0,150 H600" stroke="#CC0000" stroke-width="60"/></svg>`,
+  usa:`<svg viewBox="0 0 1235 650" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><rect width="1235" height="650" fill="#B22234"/><rect y="50" width="1235" height="50" fill="#fff"/><rect y="150" width="1235" height="50" fill="#fff"/><rect y="250" width="1235" height="50" fill="#fff"/><rect y="350" width="1235" height="50" fill="#fff"/><rect y="450" width="1235" height="50" fill="#fff"/><rect y="550" width="1235" height="50" fill="#fff"/><rect width="494" height="350" fill="#3C3B6E"/></svg>`,
+  bra:`<svg viewBox="0 0 720 504" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><rect width="720" height="504" fill="#009c3b"/><polygon points="360,36 684,252 360,468 36,252" fill="#FFDF00"/><circle cx="360" cy="252" r="108" fill="#002776"/></svg>`,
+  nzl:`<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><rect width="1200" height="600" fill="#00247D"/><path d="M0,0 L600,300 M600,0 L0,300" stroke="#fff" stroke-width="60"/><path d="M0,0 L600,300 M600,0 L0,300" stroke="#CC0000" stroke-width="40"/><path d="M300,0 V300 M0,150 H600" stroke="#fff" stroke-width="100"/><path d="M300,0 V300 M0,150 H600" stroke="#CC0000" stroke-width="60"/></svg>`,
+  arm:`<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><rect width="1200" height="200" fill="#D90012"/><rect y="200" width="1200" height="200" fill="#0033A0"/><rect y="400" width="1200" height="200" fill="#F2A800"/></svg>`,
+};
+
+function getFlagSVG(code){return FLAGS[code]||`<svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="60" fill="#333"/></svg>`}
+function getFlagMini(code){
+  const svgs={
+    rus:`<svg viewBox="0 0 900 600" class="flag-svg"><rect width="900" height="200" fill="#fff"/><rect y="200" width="900" height="200" fill="#0039a6"/><rect y="400" width="900" height="200" fill="#d52b1e"/></svg>`,
+    aus:`<svg viewBox="0 0 1200 600" class="flag-svg"><rect width="1200" height="600" fill="#00008B"/></svg>`,
+    usa:`<svg viewBox="0 0 1235 650" class="flag-svg"><rect width="1235" height="650" fill="#B22234"/><rect y="50" width="1235" height="50" fill="#fff"/><rect width="494" height="350" fill="#3C3B6E"/></svg>`,
+    bra:`<svg viewBox="0 0 720 504" class="flag-svg"><rect width="720" height="504" fill="#009c3b"/><polygon points="360,36 684,252 360,468 36,252" fill="#FFDF00"/><circle cx="360" cy="252" r="108" fill="#002776"/></svg>`,
+    nzl:`<svg viewBox="0 0 1200 600" class="flag-svg"><rect width="1200" height="600" fill="#00247D"/></svg>`,
+    arm:`<svg viewBox="0 0 1200 600" class="flag-svg"><rect width="1200" height="200" fill="#D90012"/><rect y="200" width="1200" height="200" fill="#0033A0"/><rect y="400" width="1200" height="200" fill="#F2A800"/></svg>`,
+  };
+  return svgs[code]||`<svg viewBox="0 0 100 60" class="flag-svg"><rect width="100" height="60" fill="#333"/></svg>`;
+}
+
+const PAIS_NOME={rus:'Rússia',aus:'Austrália',usa:'EUA',bra:'Brasil',nzl:'Nova Zelândia',arm:'Armênia'};
+
+/* ══ NOMES COMPLETOS ══ */
+const FULL_NAMES={
+  'Della Maddalena':'Jack Della Maddalena',
+  'Moicano':'Renato Moicano',
+  'Poirier':'Dustin Poirier',
+  'Volkanovski':'Alexander Volkanovski',
+  'Oliveira':'Charles Oliveira',
+  'Green':'King Green',
+  'Hooker':'Dan Hooker',
+  'Tsarukyan':'Arman Tsarukyan',
+  'Johnson':'Kajan Johnson',
+  'Tibau':'Gleison Tibau',
+  'Lentz':'Nik Lentz',
+  'Martins':'Adriano Martins',
+  'Wade':'Chris Wade',
+  'Ramos':'Davi Ramos',
+  'Dober':'Drew Dober',
+  'Moises':'Thiago Moises',
+  'Kuntz':'Leo Kuntz',
+};
+
+/* ══ FOTOS MAPEAMENTO ══ */
+const FACE_IMGS={
+  'Della Maddalena':'faces/JACK_DELLA_face.png',
+  'Moicano':'faces/RENATO_MOICANO_FACE.png',
+  'Poirier':'faces/DUSTIN_POIRIER_FACE.png',
+  'Green':'faces/KING_GREEN_FACE.png',
+  'Hooker':'faces/DAN_HOOKER_FACE.png',
+  'Tsarukyan':'faces/ARMAN_TSARUKYAN_FACE.png',
+  'Lentz':'faces/NIK_LENTZ_FACE.png',
+  'Martins':'faces/ADRIANO_MARTINS_FACE.png',
+  'Volkanovski':'faces/ALEXANDER_VOLKANOVSKI_FACE.png',
+  'Oliveira':'faces/CHARLES_OLIVEIRA_FACE.png',
+  'Wade':'faces/CHRIS_WADE_FACE.png',
+  'Ramos':'faces/DAVI_RAMOS_FACE.png',
+  'Dober':'faces/DREW_DOBER_FACE.png',
+  'Tibau':'faces/GLEISON_TIBAU_FACE.png',
+  'Johnson':'faces/KAJAN_JOHNSON.png',
+  'Kuntz':'faces/LEO_KUNTS_FACE.png',
+  'Moises':'faces/THIAGO_MOISES_FACE.png',
+};
+
+const FULL_IMGS={
+  'Della Maddalena':'full/DELLA_MADDALENA_JACK_FULL.avif',
+  'Moicano':'full/MOICANO_RENATO_FULL.avif',
+  'Poirier':'full/POIRIER_DUSTIN_FULL.avif',
+  'Volkanovski':'full/VOLKANOVSKI_ALEXANDER_FULL.avif',
+  'Oliveira':'full/OLIVEIRA_CHARLES_FULL.avif',
+  'Green':'full/GREEN_KING_FULL.avif',
+  'Hooker':'full/HOOKER_DAN_FULL.avif',
+  'Moises':'full/MOISES_THIAGO_FULL.avif',
+  'Dober':'full/DOBER_DREW_FULL.avif',
+  'Ramos':'full/RAMOS_DAVI_FULL.avif',
+  'Tsarukyan':'full/TSARUKYAN_ARMAN_FULL.avif',
+  'Johnson':'full/kajan-johnson_FULL.avif',
+  'Tibau':'full/Gleison-Tibau_FULL.avif',
+  'Lentz':'full/FLENTZ_NIK_FULL.avif',
+  'Wade':'full/chris-wade_FULL.avif',
+  'Martins':'full/Adriano-Martins_FULL.avif',
+  'Kuntz':'full/Leo-Kuntz_FULL.avif',
+};
+
+/* Islam full body — a ser colocado quando disponível */
+const ISLAM_FULL = 'full/MAKHACHEV_ISLAM_FULL.avif';
+
+/* ══ DADOS LUTAS ══ */
+const FISICOS={
+  'Della Maddalena':{islamA:'34',islamC:'27-1',islamPeso:'77.1 kg',islamAltura:'178 cm',islamAlcance:'179 cm',advA:'29',advC:'18-3',advPeso:'77.0 kg',advAltura:'180 cm',advAlcance:'185 cm'},
+  'Moicano':{islamA:'34',islamC:'27-1',islamPeso:'70.3 kg',islamAltura:'178 cm',islamAlcance:'179 cm',advA:'32',advC:'21-7',advPeso:'70.3 kg',advAltura:'180 cm',advAlcance:'180 cm'},
+  'Poirier':{islamA:'33',islamC:'25-1',islamPeso:'70.3 kg',islamAltura:'178 cm',islamAlcance:'179 cm',advA:'35',advC:'29-7',advPeso:'70.3 kg',advAltura:'175 cm',advAlcance:'184 cm'},
+  'Volkanovski':{islamA:'32',islamC:'23-1',islamPeso:'70.3 kg',islamAltura:'178 cm',islamAlcance:'179 cm',advA:'35',advC:'26-4',advPeso:'70.3 kg',advAltura:'168 cm',advAlcance:'182 cm'},
+  'Oliveira':{islamA:'31',islamC:'22-1',islamPeso:'70.3 kg',islamAltura:'178 cm',islamAlcance:'179 cm',advA:'33',advC:'33-8',advPeso:'70.3 kg',advAltura:'185 cm',advAlcance:'188 cm'},
+};
+
+const LUTAS=[
+  {r:'W',adv:'Della Maddalena',met:'DEC',flag:'aus',evento:'UFC 322',div:'Peso Meio-Médio',round:'5',tempo:'5:00',data:'Nov 2025',
+   sA:{sig:'94 (47%)',tot:'140 (74%)',td:'4/4',fin:'3',kd:'0'},
+   sB:{sig:'18 (27%)',tot:'30',td:'0/4',fin:'0',kd:'0'},
+   resumo:'Islam dominou os cinco rounds com grappling preciso: 4/4 quedas completadas e 19:10 de controle no solo. Nos golpes significativos, 94 a 18 a favor de Islam. Os três juízes pontuaram 50-45 unânime. Islam conquistou o segundo cinturão do UFC e igualou o recorde de 16 vitórias consecutivas de Anderson Silva.',
+   fonte:'Sherdog · Tapology · UFC Stats'},
+  {r:'W',adv:'Moicano',met:'SUB',flag:'bra',evento:'UFC 311',div:'Peso Leve',round:'1',tempo:'4:05',data:'Jan 2025',
+   resumo:'Islam finalizou Moicano no primeiro round, consolidando sua quarta defesa do cinturão peso-leve com domínio total no chão.',
+   fonte:'UFC Stats'},
+  {r:'W',adv:'Poirier',met:'SUB',flag:'usa',evento:'UFC 302',div:'Peso Leve',round:'5',tempo:'2:42',data:'Jun 2024',
+   sA:{sig:'102 (66%)',tot:'226',td:'3/3',fin:'2',kd:'0'},
+   sB:{sig:'74 (48%)',tot:'104',td:'0/3',fin:'0',kd:'0'},
+   resumo:'Em uma das lutas mais emocionantes do ano, Islam finalizou Poirier com D\'Arce choke no quinto round após três rounds dominados pelo americano no striking. Islam totalizou 9:50 de controle no solo.',
+   fonte:'UFC Stats · ESPN · MMAScene'},
+  {r:'W',adv:'Volkanovski',met:'KO',flag:'aus',evento:'UFC 294',div:'Peso Leve',round:'1',tempo:'4:03',data:'Out 2023',
+   resumo:'Revanche relâmpago. Islam nocauteou Volkanovski com uma combinação de socos no primeiro round, finalizando a disputa entre os dois em eventos distintos.',
+   fonte:'UFC Stats'},
+  {r:'W',adv:'Volkanovski',met:'DEC',flag:'aus',evento:'UFC 284',div:'Peso Leve',round:'5',tempo:'5:00',data:'Fev 2023',
+   sA:{sig:'62 (46%)',tot:'95',td:'4/9',fin:'1',kd:'0'},
+   sB:{sig:'70 (48%)',tot:'164',td:'0/4',fin:'0',kd:'1'},
+   resumo:'Primeira defesa de título contra o campeão P4P. Islam completou 4 quedas e acumulou 7:37 de controle, vencendo por decisão unânime 48-47, 48-47, 49-46.',
+   fonte:'UFC Stats · Sportskeeda'},
+  {r:'W',adv:'Oliveira',met:'SUB',flag:'bra',evento:'UFC 280',div:'Peso Leve',round:'2',tempo:'3:16',data:'Out 2022',
+   sA:{sig:'49 (44%)',tot:'87',td:'2/3',fin:'3',kd:'0'},
+   sB:{sig:'22 (41%)',tot:'37',td:'0/2',fin:'0',kd:'0'},
+   resumo:'Islam conquistou o cinturão peso-leve finalizando Charles Oliveira com triângulo de mão no segundo round. Venceu o maior finalizador da história do UFC com a própria submissão.',
+   fonte:'UFC Stats'},
+  {r:'W',adv:'Green',met:'KO',flag:'usa',evento:'UFC Fight Night',div:'Peso Leve',round:'2',tempo:'3:23',data:'Fev 2022',
+   resumo:'Islam nocauteou Bobby Green no segundo round em uma performance sólida que o colocou diretamente na disputa pelo cinturão.',
+   fonte:'UFC Stats'},
+  {r:'W',adv:'Hooker',met:'SUB',flag:'nzl',evento:'UFC 267',div:'Peso Leve',round:'1',tempo:'2:25',data:'Out 2021',
+   resumo:'Finalização rápida com kimura no primeiro round contra um top-15 rankeado, confirmando Islam como contender sério pelo título.',
+   fonte:'UFC Stats'},
+  {r:'W',adv:'Moises',met:'SUB',flag:'bra',evento:'UFC Vegas 31',div:'Peso Leve',round:'4',tempo:'2:38',data:'Jul 2021',
+   resumo:'Primeira luta principal de cinco rounds de Islam no UFC. Finalizou Moises no quarto round após controlar o brasileiro por três rounds no chão.',
+   fonte:'UFC Stats'},
+  {r:'W',adv:'Dober',met:'SUB',flag:'usa',evento:'UFC 259',div:'Peso Leve',round:'3',tempo:'1:37',data:'Mar 2021',
+   resumo:'Retorno dominante após mais de um ano de inatividade. Dober foi finalizado no terceiro round após resistir por dois rounds.',
+   fonte:'UFC Stats'},
+  {r:'W',adv:'Ramos',met:'DEC',flag:'bra',evento:'UFC 242',div:'Peso Leve',round:'3',tempo:'5:00',data:'Set 2019',
+   resumo:'Vitória por decisão unânime em Abu Dhabi, no mesmo card da defesa de título de Khabib. Islam dominou os três rounds com wrestling.',
+   fonte:'UFC Stats'},
+  {r:'W',adv:'Tsarukyan',met:'DEC',flag:'arm',evento:'UFC St. Petersburg',div:'Peso Leve',round:'3',tempo:'5:00',data:'Abr 2019',
+   resumo:'Uma das lutas de grappling mais técnicas da história do peso-leve. Islam venceu por decisão unânime um jovem Tsarukyan de apenas 22 anos.',
+   fonte:'UFC Stats'},
+  {r:'W',adv:'Johnson',met:'SUB',flag:'usa',evento:'UFC Fight Night',div:'Peso Leve',round:'1',tempo:'4:43',data:'Set 2018',
+   resumo:'Finalização sobre o veterano Kajan Johnson com mata-leão no primeiro round.',
+   fonte:'UFC Stats'},
+  {r:'W',adv:'Tibau',met:'KO',flag:'bra',evento:'UFC Fight Night',div:'Peso Leve',round:'2',tempo:'2:06',data:'Nov 2017',
+   resumo:'Nocaute impressionante sobre o veterano Gleison Tibau, uma das performances mais contundentes de Islam até aquele momento.',
+   fonte:'UFC Stats'},
+  {r:'W',adv:'Lentz',met:'DEC',flag:'usa',evento:'UFC Fight Night',div:'Peso Leve',round:'3',tempo:'5:00',data:'Mai 2017',
+   resumo:'Vitória por decisão unânime sobre Nik Lentz, terceira luta consecutiva de Islam no UFC após o retorno.',
+   fonte:'UFC Stats'},
+  {r:'W',adv:'Wade',met:'DEC',flag:'usa',evento:'UFC Fight Night',div:'Peso Leve',round:'3',tempo:'5:00',data:'Nov 2016',
+   resumo:'Primeira vitória de Islam após a única derrota da carreira. Sinal claro de que ele havia voltado com mais determinação.',
+   fonte:'UFC Stats'},
+  {r:'L',adv:'Martins',met:'KO',flag:'bra',evento:'UFC 192',div:'Peso Leve',round:'1',tempo:'1:36',data:'Out 2016',
+   resumo:'Única derrota da carreira de Islam. KO no primeiro round por Adriano Martins. Um ponto de inflexão que moldou o guerreiro mental que Islam se tornaria.',
+   fonte:'UFC Stats'},
+  {r:'W',adv:'Kuntz',met:'SUB',flag:'usa',evento:'UFC Fight Night 68',div:'Peso Leve',round:'2',tempo:'2:08',data:'Mai 2015',
+   resumo:'Estreia no UFC com finalização sobre Leo Kuntz no segundo round. Uma entrada triunfante no maior palco das artes marciais mistas.',
+   fonte:'UFC Stats'},
+];
+
+/* ══ RENDER LUTAS GRID ══ */
+function metClass(met){
+  if(met==='SUB')return 'met-sub';
+  if(met==='KO'||met==='TKO')return 'met-ko';
+  return 'met-dec';
+}
+
+function buildGrid(){
+  const grid=document.getElementById('lutas-grid');
+  grid.innerHTML='';
+  const total=LUTAS.length;
+  const cols=5;
+  const lastRowCount=total%cols;
+
+  // Se a última linha tiver itens, adiciona espaçadores para centralizar
+  if(lastRowCount>0){
+    const spacers=Math.floor((cols-lastRowCount)/2);
+    for(let s=0;s<spacers;s++){
+      const spacer=document.createElement('div');
+      spacer.style.gridColumn='span 1';
+      // Adiciona como placeholder — será inserido depois
+      spacer.dataset.spacer='true';
+      spacer.dataset.position=String(total-lastRowCount+s);
+    }
+  }
+
+  LUTAS.forEach((l,i)=>{
+    const faceImg=FACE_IMGS[l.adv]||'';
+    const flagSvg=getFlagSVG(l.flag);
+    const pais=PAIS_NOME[l.flag]||'';
+    const flagMini=getFlagMini(l.flag);
+
+    const card=document.createElement('div');
+    card.className='luta-card-item';
+    card.innerHTML=`
+      <div class="res-badge ${l.r==='W'?'res-w':'res-l'}">${l.r==='W'?'V':'D'}</div>
+      <div class="card-photo">
+        <div class="card-photo-flag">${flagSvg}</div>
+        ${faceImg?`<img class="card-photo-img" src="${faceImg}" alt="${l.adv}" onerror="this.style.display='none'"/>`:''}
+      </div>
+      <div class="card-info">
+        <div class="card-adv">${FULL_NAMES[l.adv]||l.adv}</div>
+        <div><span class="card-met ${metClass(l.met)}">${l.met}</span></div>
+        <button class="card-info-btn" onclick="openFight(${i})">Info</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  // Centraliza última linha incompleta com espaçadores visuais
+  if(lastRowCount>0){
+    const spacersBefore=Math.floor((cols-lastRowCount)/2);
+    const firstOfLastRow=grid.children[total-lastRowCount];
+    for(let s=0;s<spacersBefore;s++){
+      const sp=document.createElement('div');
+      sp.style.cssText='visibility:hidden;pointer-events:none';
+      grid.insertBefore(sp,firstOfLastRow);
+    }
+  }
+}
+buildGrid();
+
+/* ══ MODAL LUTA ══ */
+let currentFight=null;
+
+function openFight(i){
+  const l=LUTAS[i];
+  currentFight=l;
+  document.getElementById('fm-titulo').textContent=`VS ${(FULL_NAMES[l.adv]||l.adv).toUpperCase()}`;
+  document.getElementById('fm-round').textContent=l.round;
+  document.getElementById('fm-tempo').textContent=l.tempo;
+  document.getElementById('fm-metodo').textContent=l.met==='DEC'?'Decisão (Unânime)':l.met==='SUB'?'Submissão':'KO/TKO';
+  document.getElementById('fm-data-val').textContent=l.data;
+  document.getElementById('fm-evento').textContent=l.evento;
+  document.getElementById('fm-resumo-txt').textContent=l.resumo||'—';
+  document.getElementById('fm-fonte').textContent=l.fonte?`Fonte: ${l.fonte}`:'';
+
+  // Bandeira adversário
+  document.getElementById('fm-flag-right').innerHTML=getFlagSVG(l.flag);
+  document.getElementById('fm-adv-nome').textContent=FULL_NAMES[l.adv]||l.adv;
+  document.getElementById('fm-adv-country').innerHTML=`${getFlagMini(l.flag)} <span style="margin-left:4px;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--txt2)">${PAIS_NOME[l.flag]||''}</span>`;
+  document.getElementById('fm-divisao').textContent=l.div||'Peso Leve';
+
+  // Badge result
+  const badgeR=document.getElementById('fm-badge-right');
+  if(l.r==='W'){
+    document.getElementById('fm-badge-left').className='fm-result-badge res-w';
+    document.getElementById('fm-badge-left').textContent='VITÓRIA';
+    badgeR.className='fm-result-badge res-l';
+    badgeR.textContent='DERROTA';
+  } else {
+    document.getElementById('fm-badge-left').className='fm-result-badge res-l';
+    document.getElementById('fm-badge-left').textContent='DERROTA';
+    badgeR.className='fm-result-badge res-w';
+    badgeR.textContent='VITÓRIA';
+  }
+
+  // Foto Islam (full)
+  const imgLeft=document.getElementById('fm-img-left');
+  imgLeft.src=ISLAM_FULL;
+  imgLeft.style.display='block';
+
+  // Foto adversário (full)
+  const imgRight=document.getElementById('fm-img-right');
+  const fullSrc=FULL_IMGS[l.adv]||'';
+  if(fullSrc){imgRight.src=fullSrc;imgRight.style.display='block';}
+  else{imgRight.style.display='none';}
+
+  // Stats rows
+  const rows=document.getElementById('fm-stats-rows');
+  if(l.sA && l.sB){
+    const f=FISICOS[l.adv]||{};
+    rows.innerHTML=`
+      ${f.islamA?`<div class="fm-stat-row"><span class="fm-stat-val">${f.islamA} anos</span><span class="fm-stat-label">Idade</span><span class="fm-stat-val right">${f.advA} anos</span></div>`:''}
+      ${f.islamC?`<div class="fm-stat-row"><span class="fm-stat-val">${f.islamC}</span><span class="fm-stat-label">Cartel</span><span class="fm-stat-val right">${f.advC}</span></div>`:''}
+      ${f.islamPeso?`<div class="fm-stat-row"><span class="fm-stat-val">${f.islamPeso}</span><span class="fm-stat-label">Peso</span><span class="fm-stat-val right">${f.advPeso}</span></div>`:''}
+      ${f.islamAltura?`<div class="fm-stat-row"><span class="fm-stat-val">${f.islamAltura}</span><span class="fm-stat-label">Altura</span><span class="fm-stat-val right">${f.advAltura}</span></div>`:''}
+      ${f.islamAlcance?`<div class="fm-stat-row"><span class="fm-stat-val">${f.islamAlcance}</span><span class="fm-stat-label">Alcance</span><span class="fm-stat-val right">${f.advAlcance}</span></div>`:''}
+      <div class="fm-stat-row"><span class="fm-stat-val">${l.sA.sig}</span><span class="fm-stat-label">Golpes Sig.</span><span class="fm-stat-val right">${l.sB.sig}</span></div>
+      <div class="fm-stat-row"><span class="fm-stat-val">${l.sA.tot}</span><span class="fm-stat-label">Total Golpes</span><span class="fm-stat-val right">${l.sB.tot}</span></div>
+      <div class="fm-stat-row"><span class="fm-stat-val">${l.sA.td}</span><span class="fm-stat-label">Quedas</span><span class="fm-stat-val right">${l.sB.td}</span></div>
+      <div class="fm-stat-row"><span class="fm-stat-val">${l.sA.fin}</span><span class="fm-stat-label">Tent. Finalização</span><span class="fm-stat-val right">${l.sB.fin}</span></div>
+      <div class="fm-stat-row"><span class="fm-stat-val">${l.sA.kd}</span><span class="fm-stat-label">Knockdowns</span><span class="fm-stat-val right">${l.sB.kd}</span></div>
+    `;
+  } else {
+    rows.innerHTML='';
+  }
+
+  document.getElementById('fight-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeFight(){
+  document.getElementById('fight-modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ══ MODAL PESSOAS ══ */
+const PESSOAS={
+  abdulmanap:{
+    nome:'Abdulmanap Nurmagomedov',
+    role:'Treinador Principal — Pai de Khabib',
+    p1:'Abdulmanap Nurmagomedov foi o arquiteto por trás de dois dos maiores lutadores da história do MMA. Pai de Khabib e mentor de Islam desde criança, ele construiu um sistema de treinamento baseado no sambo e no wrestling dagestano que provou ser virtualmente impenetrável no mais alto nível do esporte.',
+    p2:'Islam frequentemente credita Abdulmanap como o homem mais importante em sua formação como atleta e como pessoa. Sua metodologia rigorosa, disciplina e profunda compreensão das artes marciais moldaram Islam em um campeão completo. Abdulmanap faleceu em julho de 2020, mas seu legado vive em cada luta de Islam dentro do octógono.',
+    foto:'Foto de Abdulmanap e Islam'
+  },
+  khabib:{
+    nome:'Khabib Nurmagomedov',
+    role:'Parceiro de Treino / Mentor / Amigo',
+    p1:'Khabib e Islam são inseparáveis desde a infância, crescendo juntos nas montanhas do Daguestão sob o mesmo teto e os mesmos ensinamentos. Mais do que parceiros de treino, são irmãos de luta — sua competição saudável desde jovens forjou ambos como atletas de nível sobrenatural.',
+    p2:'Após se aposentar como campeão invicto, Khabib assumiu um papel ativo na carreira de Islam como mentor e conselheiro estratégico. Ele acredita que Islam é o melhor lutador do mundo, e faz questão de reforçar isso publicamente. A influência de Khabib vai além do técnico — é motivacional, emocional e filosófica.',
+    foto:'Foto de Khabib e Islam juntos'
+  },
+  javier:{
+    nome:'Javier Mendez',
+    role:'Head Coach — AKA American Kickboxing Academy',
+    p1:'Javier Mendez é o técnico principal da AKA, academia baseada em San Jose, Califórnia, onde Islam se instalou para elevar seu nível como profissional. Mendez é reconhecido como um dos melhores técnicos de MMA do mundo, tendo trabalhado com Daniel Cormier, Luke Rockhold e, claro, com toda a família Khabib/Islam.',
+    p2:'Sob a orientação de Mendez, Islam refinou seu striking, tornando-se um lutador verdadeiramente completo. O trabalho da AKA complementou perfeitamente a base dagestana de Islam, adicionando sofisticação técnica ao raw power e às habilidades de grappling que ele já possuía.',
+    foto:'Foto de Javier e Islam na AKA'
+  },
+  kurban:{
+    nome:'Kurban Makhachev',
+    role:'Irmão — O Sacrifício por Trás do Campeão',
+    p1:'A história de Kurban Makhachev é uma das mais tocantes por trás da carreira de Islam. Kurban também sonhava com as artes marciais e tinha talento para isso, mas tomou a decisão de abandonar seus próprios objetivos para que os recursos limitados da família pudessem ser concentrados inteiramente na carreira do irmão.',
+    p2:'Islam nunca esqueceu esse sacrifício. Em várias entrevistas, ele menciona Kurban como uma das fontes de motivação mais profundas para lutar — não apenas por si mesmo, mas por toda a família que abriu mão de algo para acreditar nele. Kurban é o lembrete constante de que cada vitória de Islam não é individual, mas coletiva.',
+    foto:'Foto de Kurban e Islam'
+  }
+};
+
+function openPessoa(id){
+  const p=PESSOAS[id];
+  if(!p)return;
+  document.getElementById('pm-titulo').textContent=p.nome;
+  document.getElementById('pm-nome').textContent=p.nome;
+  document.getElementById('pm-role').textContent=p.role;
+  document.getElementById('pm-p1').textContent=p.p1;
+  document.getElementById('pm-p2').textContent=p.p2;
+  document.getElementById('pm-photo-txt').textContent=p.foto;
+  document.getElementById('pessoa-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closePessoa(){
+  document.getElementById('pessoa-modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ══ ESC para fechar modais ══ */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeFight();closePessoa();}
+});
+</script>
+</body>
+</html>
